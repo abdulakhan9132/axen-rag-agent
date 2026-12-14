@@ -58,3 +58,35 @@ Evaluated on **30 test questions** (`eval/questions.json`: 20 document Q&A, 5 MC
 | Citation Correctness    |     **66.7%** (20/30)     |      **72.4%** (21/29 completed)      |
 | Don't-Know Correctness  |     **100.0%** (5/5)      |           **100.0%** (5/5)            |
 | Avg Response Latency    |        **11.23s**         |              **12.41s**               |
+
+# AXEN RAG Agent
+
+> **Chat with your own documents, fully local — RAG with page citations, MCP tools, and measured evaluation. No cloud API, no data leaving the laptop.**
+
+![Demo](docs/demo.gif)
+
+---
+
+## Architecture
+
+```text
++-------------+     +------------------+     +-----------------------+
+|  PDF Files  | --> |  pypdf + Chunker | --> |  nomic-embed-text     |
+|  (Upload)   |     | (800 chars, 120) |     |  (Ollama Embeddings)  |
++-------------+     +------------------+     +-----------------------+
+                                                         |
+                                                         v
++-------------+     +------------------+     +-----------------------+
+|   Web UI    | <-- |  FastAPI Server  | <-- |   ChromaDB (Local)    |
+| (HTML/JS)   |     | /upload /ask     |     |   Persistent Vectors  |
++-------------+     +------------------+     +-----------------------+
+                            |                            ^
+                            v                            |
+                    +---------------+          +-------------------+
+                    |  MCP Agent    | <------> |   MCP Server      |
+                    | (Qwen2.5 3B)  |   stdio  | - search_documents|
+                    +---------------+          | - list_documents  |
+                            |                  | - calculator      |
+                            v                  +-------------------+
+              Grounded Answer + [file, page] Citations
+```
