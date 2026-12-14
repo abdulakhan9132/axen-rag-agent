@@ -1,0 +1,242 @@
+[
+  {
+    "id": "q01",
+    "category": "answerable",
+    "question": "Which LLM and embedding models does AXEN RAG Agent use?",
+    "expected_answer": "Qwen2.5 3B via Ollama (qwen2.5:3b) and nomic-embed-text via Ollama.",
+    "expected_source": "sample.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "q02",
+    "category": "answerable",
+    "question": "What chunk size and overlap are used when splitting documents?",
+    "expected_answer": "800-character chunks with 120-character overlap.",
+    "expected_source": "sample.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "q03",
+    "category": "answerable",
+    "question": "Does AXEN RAG Agent rely on cloud APIs?",
+    "expected_answer": "No, it runs locally on a laptop without cloud APIs.",
+    "expected_source": "sample.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "q04",
+    "category": "answerable",
+    "question": "Which vector database and web framework does the system use?",
+    "expected_answer": "ChromaDB for local vector storage and FastAPI for the web interface.",
+    "expected_source": "sample.pdf",
+    "expected_page": 2
+  },
+  {
+    "id": "q05",
+    "category": "answerable",
+    "question": "How many test questions are evaluated and across which metrics?",
+    "expected_answer": "30 test questions across accuracy, citation correctness, and response latency.",
+    "expected_source": "sample.pdf",
+    "expected_page": 2
+  },
+  {
+    "id": "q06",
+    "category": "answerable",
+    "question": "What is the overall role overview for the Product Designer?",
+    "expected_answer": "Designing intuitive, visually engaging, user-centered digital products combining UX/UI design, prototyping, design systems, and AI-assisted workflows.",
+    "expected_source": "Product Designer Job Description.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "q07",
+    "category": "answerable",
+    "question": "What UX design tasks are listed under Key Responsibilities?",
+    "expected_answer": "Understanding requirements, user research, competitor/product analysis, personas, user journeys, information architecture, user flows, and usability problem-solving.",
+    "expected_source": "Product Designer Job Description.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "q08",
+    "category": "answerable",
+    "question": "What UI design deliverables are mentioned on page 1?",
+    "expected_answer": "Modern responsive web and mobile interfaces, wireframes, high-fidelity mockups, interactive prototypes, design specifications, dashboards, landing pages, and SaaS interfaces.",
+    "expected_source": "Product Designer Job Description.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "q09",
+    "category": "answerable",
+    "question": "What are the responsibilities under Design Systems?",
+    "expected_answer": "Creating and maintaining reusable UI components and design systems, establishing guidelines for colors, typography, spacing, buttons, forms, cards, and navigation, and collaborating with developers.",
+    "expected_source": "Product Designer Job Description.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "q10",
+    "category": "answerable",
+    "question": "What happens during Prototyping & Testing?",
+    "expected_answer": "Building interactive prototypes, testing designs with users and stakeholders, collecting feedback, continuously improving experience, and validating decisions before development.",
+    "expected_source": "Product Designer Job Description.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "q11",
+    "category": "answerable",
+    "question": "What visual and marketing design responsibilities are listed?",
+    "expected_answer": "Creating product graphics, social media creatives, banners, presentations, promotional materials, maintaining brand consistency, and creating motion/animated assets when required.",
+    "expected_source": "Product Designer Job Description.pdf",
+    "expected_page": 2
+  },
+  {
+    "id": "q12",
+    "category": "answerable",
+    "question": "How is AI used in AI-Assisted Design?",
+    "expected_answer": "Accelerating research, ideation, wireframing, visual exploration, content generation, writing prompts for AI creative tools, and improving usability and efficiency.",
+    "expected_source": "Product Designer Job Description.pdf",
+    "expected_page": 2
+  },
+  {
+    "id": "q13",
+    "category": "answerable",
+    "question": "Which UX/UI and product design tools are listed?",
+    "expected_answer": "Figma, Adobe XD, Framer, and Rive.",
+    "expected_source": "Product Designer Job Description.pdf",
+    "expected_page": 2
+  },
+  {
+    "id": "q14",
+    "category": "answerable",
+    "question": "Which graphic design tools are listed in the job description?",
+    "expected_answer": "Adobe Photoshop, Adobe Illustrator, Affinity, and CorelDRAW.",
+    "expected_source": "Product Designer Job Description.pdf",
+    "expected_page": 2
+  },
+  {
+    "id": "q15",
+    "category": "answerable",
+    "question": "Which video and motion tools are mentioned?",
+    "expected_answer": "Adobe Premiere Pro, Adobe After Effects, CapCut, and motion graphics.",
+    "expected_source": "Product Designer Job Description.pdf",
+    "expected_page": 2
+  },
+  {
+    "id": "q16",
+    "category": "answerable",
+    "question": "Which productivity and collaboration tools are listed?",
+    "expected_answer": "Microsoft PowerPoint, Microsoft Excel, Git & GitHub, and MS Office.",
+    "expected_source": "Product Designer Job Description.pdf",
+    "expected_page": 2
+  },
+  {
+    "id": "q17",
+    "category": "answerable",
+    "question": "What core skills are listed under Core Skills?",
+    "expected_answer": "Product Design, UX Design, UI Design, User Research, User Flow Design, Wireframing, Prototyping, Design Systems, Responsive Design, Interaction Design, Visual Design, Usability Testing, Design Thinking, Information Architecture, Competitor Analysis, Branding & Visual Communication, Motion & Interactive Design, AI-Assisted Design, Problem Solving, Creative Thinking, and Cross-functional Collaboration.",
+    "expected_source": "Product Designer Job Description.pdf",
+    "expected_page": 3
+  },
+  {
+    "id": "q18",
+    "category": "answerable",
+    "question": "What professional responsibilities are listed on page 3?",
+    "expected_answer": "Translating business requirements into user-focused experiences, working with developers for accurate implementation, presenting design concepts, prioritizing tasks, maintaining organized Figma files, following design trends, and improving products based on feedback and analytics.",
+    "expected_source": "Product Designer Job Description.pdf",
+    "expected_page": 3
+  },
+  {
+    "id": "q19",
+    "category": "answerable",
+    "question": "What traits describe the Ideal Candidate Profile?",
+    "expected_answer": "UX/UI and product design principles, visual design and problem-solving skills, strong Figma and prototyping knowledge, balancing user and business goals, working independently and in cross-functional teams, attention to detail, and willingness to learn AI design tools.",
+    "expected_source": "Product Designer Job Description.pdf",
+    "expected_page": 3
+  },
+  {
+    "id": "q20",
+    "category": "answerable",
+    "question": "What are some Typical Deliverables listed on page 4?",
+    "expected_answer": "User personas, user journeys, user flows, information architecture, wireframes, high-fidelity UI designs, interactive prototypes, design systems, responsive web designs, mobile app interfaces, dashboards, landing pages, graphics, marketing creatives, presentations, motion assets, and developer handoff specifications.",
+    "expected_source": "Product Designer Job Description.pdf",
+    "expected_page": 4
+  },
+  {
+    "id": "q21",
+    "category": "tool_calc",
+    "question": "Calculate (800 - 120) * 4",
+    "expected_answer": "2720",
+    "expected_source": null,
+    "expected_page": null
+  },
+  {
+    "id": "q22",
+    "category": "tool_calc",
+    "question": "What is 30 * 15 + 120?",
+    "expected_answer": "570",
+    "expected_source": null,
+    "expected_page": null
+  },
+  {
+    "id": "q23",
+    "category": "tool_calc",
+    "question": "Calculate (144 / 12) + (25 * 3)",
+    "expected_answer": "87",
+    "expected_source": null,
+    "expected_page": null
+  },
+  {
+    "id": "q24",
+    "category": "tool_list",
+    "question": "What PDF documents are currently indexed in the database?",
+    "expected_answer": "Lists indexed PDFs from ChromaDB.",
+    "expected_source": null,
+    "expected_page": null
+  },
+  {
+    "id": "q25",
+    "category": "tool_calc",
+    "question": "Calculate 2 ** 8 - 56",
+    "expected_answer": "200",
+    "expected_source": null,
+    "expected_page": null
+  },
+  {
+    "id": "q26",
+    "category": "unanswerable",
+    "question": "What is the annual salary offered for the Product Designer role?",
+    "expected_answer": "I don't know from the documents.",
+    "expected_source": null,
+    "expected_page": null
+  },
+  {
+    "id": "q27",
+    "category": "unanswerable",
+    "question": "How many paid vacation days per year are included in the benefits?",
+    "expected_answer": "I don't know from the documents.",
+    "expected_source": null,
+    "expected_page": null
+  },
+  {
+    "id": "q28",
+    "category": "unanswerable",
+    "question": "What is the company's office address in Tokyo?",
+    "expected_answer": "I don't know from the documents.",
+    "expected_source": null,
+    "expected_page": null
+  },
+  {
+    "id": "q29",
+    "category": "unanswerable",
+    "question": "Who is the current Chief Executive Officer mentioned in the files?",
+    "expected_answer": "I don't know from the documents.",
+    "expected_source": null,
+    "expected_page": null
+  },
+  {
+    "id": "q30",
+    "category": "unanswerable",
+    "question": "What is the monthly cloud hosting bill for AWS?",
+    "expected_answer": "I don't know from the documents.",
+    "expected_source": null,
+    "expected_page": null
+  }
+]
