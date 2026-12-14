@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AXEN RAG Agent</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --ok: #34d399;
+      --err: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+    h1 { margin: 0; font-size: 1.5rem; color: var(--accent); }
+    .subtitle { color: var(--muted); font-size: 0.9rem; }
+    .badge {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--ok);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    h2 { margin-top: 0; font-size: 1.1rem; }
+    .row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    input[type="file"], input[type="text"] {
+      flex: 1;
+      min-width: 240px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.95rem;
+    }
+    button {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      padding: 0.65rem 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-hover); color: #fff; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .status { margin-top: 0.65rem; font-size: 0.9rem; color: var(--muted); }
+    .status.ok { color: var(--ok); }
+    .status.err { color: var(--err); }
+    .answer-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      white-space: pre-wrap;
+      margin-top: 0.75rem;
+    }
+    .citations { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
+    .cite-pill {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+    .source-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem;
+      margin-top: 0.65rem;
+      font-size: 0.9rem;
+    }
+    .source-meta {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.82rem;
+      margin-bottom: 0.35rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>AXEN RAG Agent</h1>
+        <div class="subtitle">100% Local Document Q&A · Qwen2.5 + nomic-embed-text + ChromaDB</div>
+      </div>
+      <div class="badge" id="healthBadge">Checking status...</div>
+    </header>
+
+    <div class="card">
+      <h2>1. Upload PDF Document</h2>
+      <div class="row">
+        <input type="file" id="pdfFile" accept=".pdf" />
+        <button id="uploadBtn" onclick="uploadPdf()">Upload & Index</button>
+      </div>
+      <div class="status" id="uploadStatus"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. Ask a Question</h2>
+      <div class="row">
+        <input type="text" id="questionInput" placeholder="Ask something from your uploaded PDFs..." onkeydown="if(event.key==='Enter') askQuestion()" />
+        <button id="askBtn" onclick="askQuestion()">Ask</button>
+      </div>
+      <div class="status" id="askStatus"></div>
+
+      <div id="resultSection" style="display:none; margin-top: 1rem;">
+        <strong>Answer:</strong>
+        <div class="answer-box" id="answerText"></div>
+
+        <div style="margin-top: 0.9rem;">
+          <strong>Citations:</strong>
+          <div class="citations" id="citationsList"></div>
+        </div>
+
+        <div style="margin-top: 1.1rem;">
+          <strong>Retrieved Source Chunks:</strong>
+          <div id="sourcesList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function refreshHealth() {
+      try {
+        const res = await fetch('/health');
+        const data = await res.json();
+        document.getElementById('healthBadge').textContent = `Online · ${data.chunks_indexed} chunks indexed`;
+      } catch {
+        document.getElementById('healthBadge').textContent = 'Offline';
+      }
+    }
+
+    async function uploadPdf() {
+      const fileInput = document.getElementById('pdfFile');
+      const status = document.getElementById('uploadStatus');
+      const btn = document.getElementById('uploadBtn');
+
+      if (!fileInput.files.length) {
+        status.className = 'status err';
+        status.textContent = 'Please select a PDF file first.';
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('file', fileInput.files[0]);
+
+      btn.disabled = true;
+      status.className = 'status';
+      status.textContent = 'Extracting text, embedding chunks, and indexing into ChromaDB...';
+
+      try {
+        const res = await fetch('/upload', { method: 'POST', body: formData });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Upload failed');
+        status.className = 'status ok';
+        status.textContent = `${data.message} (${data.chunks_added} chunks added, ${data.total_in_db} total in DB).`;
+        refreshHealth();
+      } catch (err) {
+        status.className = 'status err';
+        status.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function askQuestion() {
+      const input = document.getElementById('questionInput');
+      const status = document.getElementById('askStatus');
+      const btn = document.getElementById('askBtn');
+      const question = input.value.trim();
+
+      if (!question) return;
+
+      btn.disabled = true;
+      status.className = 'status';
+      status.textContent = 'Retrieving chunks and generating answer with Qwen2.5...';
+
+      try {
+        const res = await fetch('/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question, top_k: 4 })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Query failed');
+
+        document.getElementById('answerText').textContent = data.answer;
+
+        const citeDiv = document.getElementById('citationsList');
+        citeDiv.innerHTML = '';
+        if (data.citations && data.citations.length) {
+          data.citations.forEach(c => {
+            const pill = document.createElement('span');
+            pill.className = 'cite-pill';
+            pill.textContent = `${c.source} · Page ${c.page}`;
+            citeDiv.appendChild(pill);
+          });
+        } else {
+          citeDiv.innerHTML = '<span class="subtitle">None</span>';
+        }
+
+        const srcDiv = document.getElementById('sourcesList');
+        srcDiv.innerHTML = '';
+        (data.sources || []).forEach((s, idx) => {
+          const item = document.createElement('div');
+          item.className = 'source-item';
+          item.innerHTML = `<div class="source-meta">#${idx + 1} · ${s.source} (Page ${s.page}) · Similarity: ${s.score}</div><div>${s.text}</div>`;
+          srcDiv.appendChild(item);
+        });
+
+        document.getElementById('resultSection').style.display = 'block';
+        status.textContent = '';
+      } catch (err) {
+        status.className = 'status err';
+        status.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    refreshHealth();
+  </script>
+</body>
+</html>

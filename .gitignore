@@ -4,4 +4,5 @@
 venv/
 .env
 chroma_db/
+uploaded_docs/
 .pytest_cache/
