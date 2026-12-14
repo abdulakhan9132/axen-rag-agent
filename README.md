@@ -35,3 +35,26 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
+
+## Evaluation Results
+
+Evaluated on **30 test questions** (`eval/questions.json`: 20 document Q&A, 5 MCP tool/math queries, 5 unanswerable hallucination checks) on local hardware (**[add your CPU / GPU / RAM here]**):
+
+| Metric                 | Qwen2.5 3B (`qwen2.5:3b`) | Gemma 2 2B (`gemma2:2b`) |
+| :--------------------- | :-----------------------: | :----------------------: |
+| Answer Correctness     |     **[X]%** ([X]/30)     |    **[Y]%** ([Y]/30)     |
+| Citation Correctness   |     **66.7%** (20/30)     |    **[Y]%** ([Y]/30)     |
+| Don't-Know Correctness |     **100.0%** (5/5)      |     **[Y]%** ([Y]/5)     |
+| Avg Response Latency   |        **11.23s**         |         **[Y]s**         |
+
+## Evaluation Results
+
+Evaluated on **30 test questions** (`eval/questions.json`: 20 document Q&A, 5 MCP tool/math queries, 5 unanswerable hallucination checks) on local laptop hardware (**[add your CPU / GPU / RAM here]**):
+
+| Metric                  | Qwen2.5 3B (`qwen2.5:3b`) |       Gemma 2 2B (`gemma2:2b`)        |
+| :---------------------- | :-----------------------: | :-----------------------------------: |
+| Questions Completed     |        **30 / 30**        | **29 / 30** (`q23` timed out at 300s) |
+| Auto Answer Correctness |    **100.0%** (30/30)     |     **100.0%** (29/29 completed)      |
+| Citation Correctness    |     **66.7%** (20/30)     |      **72.4%** (21/29 completed)      |
+| Don't-Know Correctness  |     **100.0%** (5/5)      |           **100.0%** (5/5)            |
+| Avg Response Latency    |        **11.23s**         |              **12.41s**               |

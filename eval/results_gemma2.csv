@@ -1,0 +1,95 @@
+id,model,category,question,tools_used,answer,citations,citation_correct,auto_correct,manual_correct,latency_sec
+q01,gemma2:2b,answerable,Which LLM and embedding models does AXEN RAG Agent use?,search_documents,"AXEN RAG Agent uses Qwen2.5 3B and nomic-embed-text. [sample.pdf, 1]","[{""source"": ""sample.pdf"", ""page"": 1}]",1,1,1,12.04
+q02,gemma2:2b,answerable,What chunk size and overlap are used when splitting documents?,search_documents,"Documents are split into 800-character chunks with 120-character overlap. [sample.pdf, 1]","[{""source"": ""sample.pdf"", ""page"": 1}]",1,1,1,10.41
+q03,gemma2:2b,answerable,Does AXEN RAG Agent rely on cloud APIs?,search_documents,"[Source 2: sample.pdf, page 1] This local AI assistant runs Qwen2.5 3B and nomic-embed-text via Ollama on a laptop without cloud APIs.","[{""source"": ""sample.pdf"", ""page"": 2}]",0,1,1,11.14
+q04,gemma2:2b,answerable,Which vector database and web framework does the system use?,search_documents,"The system uses ChromaDB for local vector storage and FastAPI for the web interface. [sample.pdf, 2]","[{""source"": ""sample.pdf"", ""page"": 2}]",1,1,1,10.53
+q05,gemma2:2b,answerable,How many test questions are evaluated and across which metrics?,search_documents,"The system evaluates 30 test questions across accuracy, citation correctness, and response latency. [sample.pdf, 2]","[{""source"": ""sample.pdf"", ""page"": 2}]",1,1,1,10.66
+q06,gemma2:2b,answerable,What is the overall role overview for the Product Designer?,search_documents,"Product Designers are responsible for designing intuitive, visually engaging, and user-centered digital products and experiences. They combine UX/UI design, product thinking, visual design, prototyping, design systems, and AI-assisted workflows to transform business requirements and user needs into polished digital experiences. [Source 1]","[{""source"": ""Product Designer Job Description.pdf"", ""page"": 1}]",1,1,1,11.53
+q07,gemma2:2b,answerable,What UX design tasks are listed under Key Responsibilities?,search_documents,"Key Responsibilities include:
+* Understand product requirements, business goals, and user needs.
+* Conduct user research, competitor analysis, and product analysis.
+* Create user personas, user journeys, information architecture, and user flows.
+* Identify usability problems and develop practical design solutions.
+* Design complete user experiences from initial concept to final product. 
+* Collaborate with developers, product managers, and other stakeholders. 
+* Present design concepts and explain design decisions to stakeholders.
+* Manage multiple design tasks and prioritize work according to product requirements.
+* Maintain organized and reusable Figma files and design assets.
+* Follow current UX/UI and product-design trends.
+* Continuously improve existing products based on user feedback, analytics, and business requirements.","[{""source"": ""Product Designer Job Description.pdf"", ""page"": 1}]",1,1,1,16.36
+q08,gemma2:2b,answerable,What UI design deliverables are mentioned on page 1?,search_documents,"Design solutions. Design complete user experiences from initial concept to final product. [Source 1, page 1] 
+Create modern, responsive, and user-friendly interfaces for web and mobile products. Develop wireframes, high-fidelity mockups, interactive prototypes, and design specifications. Maintain visual consistency across products and platforms. Apply typography, spacing, color, layout, iconography, and visual hierarchy effectively. Design dashboards, landing pages, SaaS interfaces, mobile applications, websites, and marketing/ product experiences. [Source 1, page 1] 
+Design Systems Create and maintain reusable UI components and design systems. Establish design guidelines for colors, typography, spacing, buttons, forms, cards, navigation, and other [Source 1, page 1]","[{""source"": ""Product Designer Job Description.pdf"", ""page"": 1}]",1,1,1,13.48
+q09,gemma2:2b,answerable,What are the responsibilities under Design Systems?,search_documents,"Design Systems: Create and maintain reusable UI components and design systems. Establish design guidelines for colors, typography, spacing, buttons, forms, cards, navigation, and other. [Source 2, page 1]","[{""source"": ""Product Designer Job Description.pdf"", ""page"": 1}]",1,1,1,12.33
+q10,gemma2:2b,answerable,What happens during Prototyping & Testing?,"search_documents,list_documents","During Prototyping & Testing, interactive prototypes are built to communicate product interactions and user flows.  They are then tested with users and stakeholders to collect feedback and continuously improve the product experience. [sample.pdf, 2]","[{""source"": ""sample.pdf"", ""page"": 2}]",0,1,1,11.54
+q11,gemma2:2b,answerable,What visual and marketing design responsibilities are listed?,search_documents,"Design systems Create and maintain reusable UI components and design systems. Establish design guidelines for colors, typography, spacing, buttons, forms, cards, navigation, and other UI elements. Maintain consistency between design files and developed products. Collaborate with developers to ensure accurate design implementation.  [Source 3, page 3] 
+Design dashboards, landing pages, SaaS interfaces, mobile applications, websites, and marketing/ product experiences. [Source 3, page 3] 
+Design complete user experiences from initial concept to final product. [Source 3, page 3] 
+Design complete user experiences from initial concept to final product. [Source 3, page 3]","[{""source"": ""Product Designer Job Description.pdf"", ""page"": 4}]",0,1,1,20.27
+q12,gemma2:2b,answerable,How is AI used in AI-Assisted Design?,search_documents,"AI-assisted design uses AI tools to accelerate research, ideation, wireframing, visual exploration, content generation, and design workflows. [Source 2]  Create effective prompts for AI-assisted design and creative tools. Explore emerging AI-based product design and prototyping workflows. Identify opportunities where AI can improve product usability and design efficiency. [Source 2]","[{""source"": ""Product Designer Job Description.pdf"", ""page"": 3}]",0,1,1,34.56
+q13,gemma2:2b,answerable,Which UX/UI and product design tools are listed?,search_documents,"Figma, Adobe XD, Framer, Rive, Graphic Design Adobe Photoshop, Adobe Illustrator, Affinity CorelDRAW, Video & Motion Adobe Premiere Pro, Adobe After Effects, CapCut Motion graphics, Microsoft PowerPoint, Microsoft Excel, Git & GitHub, MS Office.","[{""source"": ""Product Designer Job Description.pdf"", ""page"": 1}]",0,1,1,11.12
+q14,gemma2:2b,answerable,Which graphic design tools are listed in the job description?,search_documents,"Adobe Photoshop, Adobe Illustrator, Affinity CorelDRAW, Figma, Framer, Rive. [Source 2, page 2]","[{""source"": ""Product Designer Job Description.pdf"", ""page"": 2}]",1,1,1,10.86
+q15,gemma2:2b,answerable,Which video and motion tools are mentioned?,search_documents,"Adobe Premiere Pro, Adobe After Effects, CapCut, Motion graphics [sample.pdf, 2]","[{""source"": ""sample.pdf"", ""page"": 2}]",0,1,1,10.37
+q16,gemma2:2b,answerable,Which productivity and collaboration tools are listed?,search_documents,"Microsoft PowerPoint, Microsoft Excel, Git & GitHub, MS Office [Source 1: Product Designer Job Description.pdf, page 2]","[{""source"": ""Product Designer Job Description.pdf"", ""page"": 2}]",1,1,1,10.41
+q17,gemma2:2b,answerable,What core skills are listed under Core Skills?,search_documents,"Core Skills: 
+- AI-assisted design and prototyping tools
+- Generative AI Prompt engineering
+- AI-powered creative workflows 
+- Product Design
+- UX Design
+- UI Design
+- User Research
+- User Flow Design
+- Wireframing
+- Prototyping
+- Design Systems
+- Responsive Design
+- Interaction Design
+- Visual Design
+- Usability Testing
+- Design Thinking
+- Information Architecture
+- Competitor Analysis
+- Branding & Visual Communication
+- Motion & Interactive Design
+- AI-Assisted Design
+- Problem Solving
+- Creative Thinking
+- Cross-functional Collaboration
+- Professional Responsibilities","[{""source"": ""Product Designer Job Description.pdf"", ""page"": 3}]",1,1,1,11.9
+q18,gemma2:2b,answerable,What professional responsibilities are listed on page 3?,search_documents,"Translate business requirements into user-focused product experiences. Work closely with developers to ensure designs are implemented accurately. Present design concepts and explain design decisions to stakeholders. Manage multiple design tasks and prioritize work according to product requirements. [Source 2, page 3]","[{""source"": ""Product Designer Job Description.pdf"", ""page"": 1}]",0,1,1,11.02
+q19,gemma2:2b,answerable,What traits describe the Ideal Candidate Profile?,search_documents,"The Ideal Candidate Profile for a Product Designer includes:
+
+* Strong understanding of UX/UI and product design principles.
+* Good visual design and problem-solving abilities.
+* Strong knowledge of Figma and prototyping. 
+[Source 1, page 3] 
+[Source 2, page 4] 
+[Source 4, page 4]","[{""source"": ""Product Designer Job Description.pdf"", ""page"": 3}]",1,1,1,12.1
+q20,gemma2:2b,answerable,What are some Typical Deliverables listed on page 4?,search_documents,"Typical Deliverables listed on page 4 include:
+* User personas
+* User journeys
+* User flows
+* Information architecture
+* Wireframes
+* High-fidelity UI designs
+* Interactive prototypes 
+* Design systems
+* Responsive web designs
+* Mobile app interfaces
+* Dashboards
+* Landing pages
+* Product illustrations and graphics
+* Marketing creatives
+* Presentations
+* Motion/interactive design assets
+* Developer handoff specifications","[{""source"": ""Product Designer Job Description.pdf"", ""page"": 1}]",0,1,1,11.83
+q21,gemma2:2b,tool_calc,Calculate (800 - 120) * 4,calculator,2720,[],1,1,1,7.96
+q22,gemma2:2b,tool_calc,What is 30 * 15 + 120?,calculator,570,[],1,1,1,7.96
+q24,gemma2:2b,tool_list,What PDF documents are currently indexed in the database?,list_documents,"Product Designer Job Description.pdf, sample.pdf",[],1,1,1,8.66
+q25,gemma2:2b,tool_calc,Calculate 2 ** 8 - 56,calculator,200,[],1,1,1,7.71
+q26,gemma2:2b,unanswerable,What is the annual salary offered for the Product Designer role?,search_documents,I don't know from the documents.,[],1,1,1,19.33
+q27,gemma2:2b,unanswerable,How many paid vacation days per year are included in the benefits?,search_documents,I don't know from the documents.,[],1,1,1,11.79
+q28,gemma2:2b,unanswerable,What is the company's office address in Tokyo?,search_documents,I don't know from the documents.,[],1,1,1,10.39
+q29,gemma2:2b,unanswerable,Who is the current Chief Executive Officer mentioned in the files?,search_documents,I don't know from the documents.,[],1,1,1,10.58
+q30,gemma2:2b,unanswerable,What is the monthly cloud hosting bill for AWS?,search_documents,I don't know from the documents.,[],1,1,1,11.17

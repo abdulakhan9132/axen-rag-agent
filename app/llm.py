@@ -19,7 +19,7 @@ def generate_chat_response(
             "stream": False,
             "options": {"temperature": temperature},
         },
-        timeout=120,
+        timeout=300,
     )
     response.raise_for_status()
     data = response.json()

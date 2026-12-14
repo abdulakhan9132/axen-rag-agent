@@ -15,6 +15,20 @@ PROJECT_ROOT = EVAL_DIR.parent
 QUESTIONS_PATH = EVAL_DIR / "questions.json"
 SAMPLE_DOCS_DIR = PROJECT_ROOT / "sample_docs"
 
+FIELDNAMES = [
+    "id",
+    "model",
+    "category",
+    "question",
+    "tools_used",
+    "answer",
+    "citations",
+    "citation_correct",
+    "auto_correct",
+    "manual_correct",
+    "latency_sec",
+]
+
 
 def _ensure_sample_docs_indexed() -> None:
     if not SAMPLE_DOCS_DIR.exists():
@@ -55,27 +69,34 @@ def _auto_score(item: dict[str, Any], answer: str, tool_calls: list[dict[str, An
         used_list = any(t.get("tool") == "list_documents" for t in tool_calls)
         return 1 if (used_list and not is_dont_know) else 0
 
-    # For answerable questions, start with a rough check (not "don't know" + non-empty),
-    # then inspect/adjust manual_correct in results.csv for honest grading.
     return 0 if (is_dont_know or not ans_lower) else 1
 
 
 async def run_evaluation(
     model: str | None = None,
     output_csv: Path | None = None,
+    resume: bool = False,
 ) -> Path:
     _ensure_sample_docs_indexed()
     questions = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
     active_model = model or os.getenv("LLM_MODEL", "qwen2.5:3b")
     csv_path = output_csv or (EVAL_DIR / "results.csv")
 
-    rows: list[dict[str, Any]] = []
-    latencies: list[float] = []
-    citation_scores: list[int] = []
-    dont_know_scores: list[int] = []
-    auto_scores: list[int] = []
+    existing_rows: list[dict[str, Any]] = []
+    done_ids: set[str] = set()
+    if resume and csv_path.exists():
+        with csv_path.open("r", newline="", encoding="utf-8") as f:
+            existing_rows = list(csv.DictReader(f))
+            done_ids = {r["id"] for r in existing_rows}
+
+    if not resume or not csv_path.exists():
+        with csv_path.open("w", newline="", encoding="utf-8") as f:
+            csv.DictWriter(f, fieldnames=FIELDNAMES).writeheader()
 
     for idx, item in enumerate(questions, start=1):
+        if item["id"] in done_ids:
+            continue
+
         q_text = item["question"]
         t0 = time.perf_counter()
         result = await run_mcp_agent(question=q_text, top_k=6, model=active_model)
@@ -89,13 +110,7 @@ async def run_evaluation(
         cite_ok = _check_citation(item, citations)
         auto_ok = _auto_score(item, answer, tool_calls)
 
-        latencies.append(elapsed_s)
-        citation_scores.append(cite_ok)
-        auto_scores.append(auto_ok)
-        if item.get("category") == "unanswerable":
-            dont_know_scores.append(auto_ok)
-
-        rows.append({
+        row = {
             "id": item["id"],
             "model": active_model,
             "category": item["category"],
@@ -107,26 +122,19 @@ async def run_evaluation(
             "auto_correct": auto_ok,
             "manual_correct": auto_ok,
             "latency_sec": elapsed_s,
-        })
+        }
+        with csv_path.open("a", newline="", encoding="utf-8") as f:
+            csv.DictWriter(f, fieldnames=FIELDNAMES).writerow(row)
+
         print(f"[{idx:02d}/{len(questions)}] {item['id']} ({item['category']}) -> {elapsed_s}s | cite={cite_ok} | auto={auto_ok}")
 
-    fieldnames = [
-        "id",
-        "model",
-        "category",
-        "question",
-        "tools_used",
-        "answer",
-        "citations",
-        "citation_correct",
-        "auto_correct",
-        "manual_correct",
-        "latency_sec",
-    ]
-    with csv_path.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(rows)
+    with csv_path.open("r", newline="", encoding="utf-8") as f:
+        all_rows = list(csv.DictReader(f))
+
+    latencies = [float(r["latency_sec"]) for r in all_rows]
+    citation_scores = [int(r["citation_correct"]) for r in all_rows]
+    auto_scores = [int(r["auto_correct"]) for r in all_rows]
+    dont_know_scores = [int(r["auto_correct"]) for r in all_rows if r["category"] == "unanswerable"]
 
     avg_latency = round(sum(latencies) / len(latencies), 2) if latencies else 0.0
     cite_rate = round((sum(citation_scores) / len(citation_scores)) * 100, 1) if citation_scores else 0.0
@@ -135,9 +143,9 @@ async def run_evaluation(
 
     print("\n--- Evaluation Summary ---")
     print(f"Model:                  {active_model}")
-    print(f"Questions evaluated:    {len(rows)}")
-    print(f"Auto correctness:       {auto_rate}% ({sum(auto_scores)}/{len(rows)})")
-    print(f"Citation correctness:   {cite_rate}% ({sum(citation_scores)}/{len(rows)})")
+    print(f"Questions evaluated:    {len(all_rows)}")
+    print(f"Auto correctness:       {auto_rate}% ({sum(auto_scores)}/{len(all_rows)})")
+    print(f"Citation correctness:   {cite_rate}% ({sum(citation_scores)}/{len(all_rows)})")
     print(f"Don't-know correctness: {dk_rate}% ({sum(dont_know_scores)}/{len(dont_know_scores)})")
     print(f"Average response time:  {avg_latency}s")
     print(f"Saved results to:       {csv_path}")
