@@ -14,6 +14,7 @@
       --accent: #38bdf8;
       --accent-hover: #0284c7;
       --ok: #34d399;
+      --warn: #fbbf24;
       --err: #f87171;
     }
     * { box-sizing: border-box; }
@@ -25,7 +26,7 @@
       line-height: 1.5;
       padding: 2rem 1rem;
     }
-    .container { max-width: 860px; margin: 0 auto; }
+    .container { max-width: 880px; margin: 0 auto; }
     header {
       display: flex;
       justify-content: space-between;
@@ -85,7 +86,28 @@
       white-space: pre-wrap;
       margin-top: 0.75rem;
     }
-    .citations { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
+    .tool-item {
+      background: var(--bg);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      margin-top: 0.55rem;
+      font-size: 0.85rem;
+    }
+    .tool-header {
+      color: var(--warn);
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .tool-pre {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .citations { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.65rem; }
     .cite-pill {
       background: rgba(56, 189, 248, 0.15);
       border: 1px solid var(--accent);
@@ -115,7 +137,7 @@
     <header>
       <div>
         <h1>AXEN RAG Agent</h1>
-        <div class="subtitle">100% Local Document Q&A · Qwen2.5 + nomic-embed-text + ChromaDB</div>
+        <div class="subtitle">100% Local RAG + MCP Agent · Qwen2.5 + nomic-embed-text + ChromaDB</div>
       </div>
       <div class="badge" id="healthBadge">Checking status...</div>
     </header>
@@ -130,9 +152,9 @@
     </div>
 
     <div class="card">
-      <h2>2. Ask a Question</h2>
+      <h2>2. Ask a Question (Document Q&A, File List, or Math)</h2>
       <div class="row">
-        <input type="text" id="questionInput" placeholder="Ask something from your uploaded PDFs..." onkeydown="if(event.key==='Enter') askQuestion()" />
+        <input type="text" id="questionInput" placeholder="e.g. What UX/UI tools are listed? or What documents are uploaded? or Calculate (48 * 12) + 95" onkeydown="if(event.key==='Enter') askQuestion()" />
         <button id="askBtn" onclick="askQuestion()">Ask</button>
       </div>
       <div class="status" id="askStatus"></div>
@@ -141,7 +163,12 @@
         <strong>Answer:</strong>
         <div class="answer-box" id="answerText"></div>
 
-        <div style="margin-top: 0.9rem;">
+        <div style="margin-top: 1rem;">
+          <strong>MCP Tool Call Log:</strong>
+          <div id="toolCallsList"></div>
+        </div>
+
+        <div style="margin-top: 1rem;">
           <strong>Citations:</strong>
           <div class="citations" id="citationsList"></div>
         </div>
@@ -208,18 +235,37 @@
 
       btn.disabled = true;
       status.className = 'status';
-      status.textContent = 'Retrieving chunks and generating answer with Qwen2.5...';
+      status.textContent = 'Routing via MCP tools and generating answer with Qwen2.5...';
 
       try {
         const res = await fetch('/ask', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ question, top_k: 4 })
+          body: JSON.stringify({ question, top_k: 6 })
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || 'Query failed');
 
         document.getElementById('answerText').textContent = data.answer;
+
+        const toolsDiv = document.getElementById('toolCallsList');
+        toolsDiv.innerHTML = '';
+        if (data.tool_calls && data.tool_calls.length) {
+          data.tool_calls.forEach((t, idx) => {
+            const item = document.createElement('div');
+            item.className = 'tool-item';
+            const summaryOut = t.tool === 'search_documents'
+              ? `${(t.output.results || []).length} chunks retrieved`
+              : JSON.stringify(t.output);
+            item.innerHTML = `
+              <div class="tool-header">Step ${idx + 1}: ${t.tool}(${JSON.stringify(t.arguments)}) · ${t.duration_ms} ms</div>
+              <div class="tool-pre">Output: ${summaryOut}</div>
+            `;
+            toolsDiv.appendChild(item);
+          });
+        } else {
+          toolsDiv.innerHTML = '<span class="subtitle">No tools invoked</span>';
+        }
 
         const citeDiv = document.getElementById('citationsList');
         citeDiv.innerHTML = '';
